@@ -10,7 +10,7 @@ N="\e[0m"
 
 ### VALIDATTION ###
 if [ $# -lt 2 ]; then
-    echo "ERROR:: $R at two parameters passed $N"
-    echo "USAGE:: $0 [create/delete] [instance1,instance2 ....]"
+    echo -e "ERROR:: $R at two parameters passed $N"
+    echo -e "USAGE:: $0 [create/delete] [instance1,instance2 ....]"
     exit 1
 fi
