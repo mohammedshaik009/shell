@@ -18,8 +18,8 @@ fi
 ACTION=$1
 shift #first argument will be removed
 
-if [ $ACTION != create ] || [ $ACTION != delete ]; then
-    echo -e "ERROR::$R first argument must be create or delete"
+if [ "$ACTION" != create ] && [ "$ACTION" != delete ]; then
+    echo -e "ERROR::$R first argument must be either create or delete $N"
     echo -e "USAGE:: $0 [create/delete] [instance1,instance2 ....]"
     exit 1
 fi
