@@ -7,7 +7,8 @@ SERVER_IP=$4
 SUBJECT=$5
 TO_ADDRESS=$6
 
-FINAL_BODY=$(sed -e "s/TO_TEAM/$TO_TEAM/g" -e "s/ALERT_TYPE/$ALERT_TYPE/g" -e "s/MESSAGE/$MESSAGE/g" -e "s/SERVER_IP/$SERVER_IP/g" template.html)
+FINAL_MESSAGE=$(echo $MESSAGE | sed 's/[.[\\*^$/]/\\&/g')
+FINAL_BODY=$(sed -e "s/TO_TEAM/$TO_TEAM/g" -e "s/ALERT_TYPE/$ALERT_TYPE/g" -e "s/MESSAGE/$$FINAL_MESSAGE/g" -e "s/SERVER_IP/$SERVER_IP/g" template.html)
 
 {
 echo "To: $TO_ADDRESS"
