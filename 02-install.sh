@@ -39,23 +39,24 @@ do
     aws route53 change-resource-record-sets \
         --hosted-zone-id $ZONE_ID \
         --change-batch ' 
+                            {
+                        "Comment": "Update A record IP address",
+                        "Changes": [
                         {
-                    "Comment": "Update A record IP address",
-                    "Changes": [
-                    {
-                    "Action": "UPSERT",
-                    "ResourceRecordSet": {
-                        "Name": "'$ROUTE_53'",
-                        "Type": "A",
-                        "TTL": 1,
-                        "ResourceRecords": [
-                        {
-                            "Value": "'$IP'"
-                        }
-                    ]
+                        "Action": "UPSERT",
+                        "ResourceRecordSet": {
+                            "Name": "'$ROUTE_53'",
+                            "Type": "A",
+                            "TTL": 1,
+                            "ResourceRecords": [
+                            {
+                                "Value": "'$IP'"
+                            }
+                        ]
+                    }
                 }
-            }
-        ]
+            ]
+        }
     '
 done
 
