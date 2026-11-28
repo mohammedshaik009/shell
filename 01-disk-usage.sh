@@ -15,3 +15,5 @@ do
 done <<< "$DISK_USAGE"
 
 echo -e "$MESSAGE"
+
+sh mail.sh "DevOps Team" "high disk usage" "$MESSAGE" "$SERVER_IP" "high disk usage alert" "mohammedshaik009@gmail.com"
