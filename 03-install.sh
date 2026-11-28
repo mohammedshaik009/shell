@@ -92,6 +92,7 @@ do
             }
         '
       echo "updated R53 record for: $instance"
-done
 fi
+done
+
 
