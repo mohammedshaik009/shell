@@ -53,7 +53,7 @@ do
     fi
 
 ###update R53_RECORD ####
-    if [ $instance==frontend ]; then
+    if [ $instance == frontend ]; then
         IP=$(aws ec2 describe-instances \
         --instance-ids $INSTANCE_ID \
         --query "Reservations[*].Instances[*].PublicIpAddress" \
@@ -93,7 +93,7 @@ do
         '
         echo "updated R53 record for: $instance"
     else
-        if [ $INSTANCE_ID == None ]; then
+        if [ "$INSTANCE_ID" == None ]; then
             echo "$instance is already deleted nothing to do"
         else
             aws ec2 terminate-instances --instance-ids $INSTANCE_ID
