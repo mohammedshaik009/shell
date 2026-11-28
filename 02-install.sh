@@ -6,9 +6,7 @@ DOMAIN_NAME="nazeer.shop"
 
 for instance in $@
 do
-
     echo "launching instance: $instance"
-
     INSTANCE_ID=$(aws ec2 run-instances \
     --image-id $AMI_ID  \
     --instance-type t3.micro \
@@ -17,7 +15,6 @@ do
     --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-$instance}]" \
     --query 'Instances[0].InstanceId' \
     --output text)
-
     echo "INSTANCE_ID:$INSTANCE_ID"
 
     if [ $instance == frontend ]; then      
@@ -39,15 +36,15 @@ do
     aws route53 change-resource-record-sets \
         --hosted-zone-id $ZONE_ID \
         --change-batch ' 
-                            {
-                        "Comment": "Update A record IP address",
-                        "Changes": [
                         {
+                "Comment": "Update A record IP address",
+                "Changes": [
+                    {
                         "Action": "UPSERT",
                         "ResourceRecordSet": {
                             "Name": "'$ROUTE_53'",
-                            "Type": "A",
-                            "TTL": 1,
+                                "Type": "A",
+                                "TTL": 1,
                             "ResourceRecords": [
                             {
                                 "Value": "'$IP'"
