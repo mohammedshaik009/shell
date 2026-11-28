@@ -91,8 +91,16 @@ do
                 ]
             }
         '
-      echo "updated R53 record for: $instance"
-fi
+        echo "updated R53 record for: $instance"
+    else
+        if [ $INSTANCE_ID == None ]; then
+            echo "$instance is already deleted nothing to do"
+        else
+            aws ec2 terminate-instances --instance-ids $INSTANCE_ID
+            echo "Termination $instance"
+        fi
+    fi
 done
+
 
 
