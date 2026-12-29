@@ -2,5 +2,5 @@
 
 for number in {1..100}
 do
-    $number
+    echo "number is $number"
 done
