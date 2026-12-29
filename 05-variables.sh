@@ -6,6 +6,6 @@ read USER_NAME # here username is a variable whatever you enter in the terminal 
 echo "username is $USER_NAME"
 
 echo "please enter your password"
-read -s $PASSWORD
+read -s PASSWORD
 
 echo "password is $PASSWORD"
